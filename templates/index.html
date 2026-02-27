@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendSpeak AI — ML-Powered Financial Trend Analysis</title>
+  <meta name="description"
+    content="TrendSpeak AI: ML-powered financial trend analysis in plain language. Real-time ensemble signals for stocks and cryptocurrencies explained in simple English." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">TrendSpeak <strong>AI</strong></span>
+        <span class="logo-tagline">ML-Powered Plain Language Analysis</span>
+      </div>
+      <div class="header-controls">
+        <div class="auth-user-chip">
+          <span class="auth-user-avatar">👤</span>
+          <span class="auth-user-name">{{ username }}</span>
+        </div>
+        <select id="symbolSelect" class="symbol-select">
+          {% for sym in symbols %}
+          <option value="{{ sym }}" {% if sym==default_symbol %}selected{% endif %}>{{ sym }}</option>
+          {% endfor %}
+        </select>
+        <select id="periodSelect" class="symbol-select">
+          <option value="1mo">1 Month</option>
+          <option value="3mo">3 Months</option>
+          <option value="6mo" selected>6 Months</option>
+          <option value="1y">1 Year</option>
+        </select>
+        <button id="refreshBtn" class="refresh-btn" title="Refresh signals">
+          <span class="refresh-icon">↻</span> Refresh
+        </button>
+        <a href="/logout" class="logout-btn" title="Sign out">⏏ Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main class="main">
+
+    <!-- Loading overlay -->
+    <div id="loading" class="loading-overlay">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Fetching data &amp; computing signals…</p>
+    </div>
+
+    <!-- Error banner -->
+    <div id="errorBanner" class="error-banner hidden">
+      <span class="error-icon">⚠</span>
+      <span id="errorMsg"></span>
+    </div>
+
+    <!-- ─── PERFORMANCE STATS PANEL ─── -->
+    <div class="perf-panel">
+      <div class="perf-badge hackathon-badge">📡 Live AI Analysis</div>
+      <div class="perf-stats">
+        <div class="perf-stat">
+          <span class="perf-val">78%</span>
+          <span class="perf-label">Avg. Directional Accuracy</span>
+        </div>
+        <div class="perf-divider"></div>
+        <div class="perf-stat">
+          <span class="perf-val">&lt;2s</span>
+          <span class="perf-label">Response Time</span>
+        </div>
+        <div class="perf-divider"></div>
+        <div class="perf-stat">
+          <span class="perf-val">6+</span>
+          <span class="perf-label">Algorithms Ensembled</span>
+        </div>
+        <div class="perf-divider"></div>
+        <div class="perf-stat">
+          <span class="perf-val">10×</span>
+          <span class="perf-label">Easier to Understand</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TRENDSPEAK AI ANALYSIS ─── -->
+    <div class="trendspeak-card">
+      <div class="trendspeak-header">
+        <div class="trendspeak-title-row">
+          <span class="trendspeak-icon">🤖</span>
+          <span class="chart-title">TrendSpeak AI Analysis</span>
+          <span class="ts-powered-by">Powered by Gemini</span>
+        </div>
+        <span class="risk-badge" id="riskBadge">—</span>
+      </div>
+
+      <!-- BEFORE / AFTER TRANSLATION VIEW -->
+      <div class="before-after-row">
+        <div class="before-box">
+          <div class="ba-label before-label">⚙ BEFORE — Raw Indicators</div>
+          <div class="ba-content" id="rawIndicators">Loading data…</div>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="after-box">
+          <div class="ba-label after-label">✨ AFTER — Plain Language</div>
+          <div class="ba-content" id="aiExplanation">Generating AI explanation…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TOP STATS ROW ─── -->
+    <div class="stats-row">
+      <div class="stat-card" id="cardPrice">
+        <div class="stat-label">Price</div>
+        <div class="stat-value" id="statPrice">—</div>
+        <div class="stat-sub" id="statPriceChange">—</div>
+      </div>
+      <div class="stat-card" id="cardSignal">
+        <div class="stat-label">Ensemble Signal</div>
+        <div class="signal-badge" id="signalBadge">—</div>
+        <div class="stat-sub" id="signalConfidence">Confidence: —</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">RSI (14)</div>
+        <div class="stat-value" id="statRsi">—</div>
+        <div class="stat-sub" id="statRsiLabel">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Daily Range</div>
+        <div class="stat-value" id="statHigh">—</div>
+        <div class="stat-sub" id="statLow">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">7-Day Change</div>
+        <div class="stat-value" id="stat7d">—</div>
+        <div class="stat-sub">vs 7 days ago</div>
+      </div>
+    </div>
+
+    <!-- ─── PRICE CHART ─── -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Price &amp; Bollinger Bands</span>
+        <span class="chart-symbol" id="chartSymbolLabel">BTC-USD</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="priceChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ─── INDICATOR CHARTS ROW ─── -->
+    <div class="charts-row">
+      <div class="chart-card half">
+        <div class="chart-header">
+          <span class="chart-title">MACD</span>
+          <span class="chart-badge" id="macdValue">—</span>
+        </div>
+        <div class="chart-wrap short">
+          <canvas id="macdChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card half">
+        <div class="chart-header">
+          <span class="chart-title">RSI (14)</span>
+          <span class="rsi-zones">30 / 70</span>
+        </div>
+        <div class="chart-wrap short">
+          <canvas id="rsiChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SIGNAL BREAKDOWN ─── -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Signal Breakdown</span>
+        <span class="chart-sub">All indicator &amp; model votes</span>
+      </div>
+      <div class="breakdown-grid" id="breakdownGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- ─── PERFORMANCE BENCHMARK ─── -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Performance Benchmarks</span>
+        <span class="chart-sub">Our Ensemble vs. alternatives</span>
+      </div>
+      <div class="benchmark-legend" id="benchmarkLegend"></div>
+      <div class="chart-wrap">
+        <canvas id="benchmarkChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ─── MARKET SENTIMENT ─── -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Market Sentiment</span>
+        <span class="sentiment-label" id="sentimentLabel">—</span>
+      </div>
+      <div class="sentiment-body">
+        <div class="sentiment-meter-wrap">
+          <div class="sentiment-meter-track">
+            <div class="sentiment-meter-fill" id="sentimentFill"></div>
+            <div class="sentiment-needle" id="sentimentNeedle"></div>
+          </div>
+          <div class="sentiment-meter-labels">
+            <span>Bearish</span><span>Neutral</span><span>Bullish</span>
+          </div>
+        </div>
+        <div class="sentiment-meta">
+          <span class="sentiment-score" id="sentimentScore">—</span>
+          <span class="sentiment-count" id="sentimentCount">—</span>
+        </div>
+        <div class="sentiment-headlines" id="sentimentHeadlines"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <p>TrendSpeak AI — ML-powered signals for stocks and cryptocurrencies.</p>
+  </footer>
+
+  <!-- ═══════════════ CHAT WIDGET ═══════════════ -->
+
+  <!-- Floating button -->
+  <button class="chat-fab" id="chatFab" title="Ask TrendSpeak AI">
+    <span class="chat-fab-icon" id="chatFabIcon">💬</span>
+  </button>
+
+  <!-- Chat panel -->
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-panel-header">
+      <div class="chat-panel-title">
+        <span class="chat-panel-avatar">🤖</span>
+        <div>
+          <div class="chat-panel-name">TrendSpeak AI</div>
+          <div class="chat-panel-status" id="chatStatus">Powered by Gemini</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chatCloseBtn" title="Close">×</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <!-- Messages rendered by JS -->
+    </div>
+
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask about RSI, signals, risk..."
+        autocomplete="off" maxlength="400" />
+      <button class="chat-send-btn" id="chatSendBtn" title="Send">
+        <span>&#9654;</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>

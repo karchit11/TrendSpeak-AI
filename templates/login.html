@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendSpeak AI — Sign In</title>
+  <meta name="description"
+    content="Sign in or create your TrendSpeak AI account to access ML-powered financial trend analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body class="auth-body">
+
+  <!-- ═══ SPLIT LAYOUT ═══ -->
+  <div class="auth-split">
+
+    <!-- ══════════════════════════════════════
+         LEFT PANEL — Isometric Feature Showcase
+    ═══════════════════════════════════════════ -->
+    <div class="auth-left">
+
+      <!-- Top branding -->
+      <div class="auth-brand">
+        <span class="logo-icon">◈</span>
+        <span class="auth-brand-text">TrendSpeak <strong>AI</strong></span>
+      </div>
+
+      <!-- Isometric scene -->
+      <div class="iso-scene-wrap">
+        <div class="iso-scene">
+
+          <!-- Grid floor -->
+          <div class="iso-floor"></div>
+
+          <!-- ── Bar chart columns (price bars) ── -->
+          <div class="iso-bar iso-bar-1">
+            <div class="iso-bar-top"></div>
+            <div class="iso-bar-side-l"></div>
+            <div class="iso-bar-side-r"></div>
+          </div>
+          <div class="iso-bar iso-bar-2">
+            <div class="iso-bar-top"></div>
+            <div class="iso-bar-side-l"></div>
+            <div class="iso-bar-side-r"></div>
+          </div>
+          <div class="iso-bar iso-bar-3">
+            <div class="iso-bar-top"></div>
+            <div class="iso-bar-side-l"></div>
+            <div class="iso-bar-side-r"></div>
+          </div>
+          <div class="iso-bar iso-bar-4">
+            <div class="iso-bar-top"></div>
+            <div class="iso-bar-side-l"></div>
+            <div class="iso-bar-side-r"></div>
+          </div>
+          <div class="iso-bar iso-bar-5">
+            <div class="iso-bar-top"></div>
+            <div class="iso-bar-side-l"></div>
+            <div class="iso-bar-side-r"></div>
+          </div>
+
+          <!-- ── Floating signal cube ── -->
+          <div class="iso-cube iso-cube-signal">
+            <div class="iso-face iso-face-top"></div>
+            <div class="iso-face iso-face-left"></div>
+            <div class="iso-face iso-face-right"></div>
+          </div>
+
+          <!-- ── AI brain cube ── -->
+          <div class="iso-cube iso-cube-ai">
+            <div class="iso-face iso-face-top"></div>
+            <div class="iso-face iso-face-left"></div>
+            <div class="iso-face iso-face-right"></div>
+          </div>
+
+          <!-- ── Sentiment orb platform ── -->
+          <div class="iso-platform">
+            <div class="iso-face iso-face-top"></div>
+            <div class="iso-face iso-face-left"></div>
+            <div class="iso-face iso-face-right"></div>
+          </div>
+          <div class="iso-orb"></div>
+
+          <!-- ── Floating particles / data dots ── -->
+          <div class="iso-particle iso-p1"></div>
+          <div class="iso-particle iso-p2"></div>
+          <div class="iso-particle iso-p3"></div>
+          <div class="iso-particle iso-p4"></div>
+          <div class="iso-particle iso-p5"></div>
+
+          <!-- ── Connector lines (SVG) ── -->
+          <svg class="iso-lines" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <line class="iso-line" x1="130" y1="160" x2="200" y2="130" />
+            <line class="iso-line" x1="200" y1="130" x2="270" y2="155" />
+            <line class="iso-line" x1="270" y1="155" x2="310" y2="125" />
+            <circle class="iso-node" cx="130" cy="160" r="4" />
+            <circle class="iso-node" cx="200" cy="130" r="4" />
+            <circle class="iso-node" cx="270" cy="155" r="4" />
+            <circle class="iso-node" cx="310" cy="125" r="4" />
+          </svg>
+
+        </div>
+      </div>
+
+      <!-- Feature pills -->
+      <div class="auth-features">
+        <div class="auth-feature-pill" style="animation-delay:0s">
+          <span class="auth-feature-dot" style="background:var(--green)"></span>
+          <span>Live Price Signals</span>
+        </div>
+        <div class="auth-feature-pill" style="animation-delay:0.15s">
+          <span class="auth-feature-dot" style="background:var(--accent-blue)"></span>
+          <span>Ensemble ML Models</span>
+        </div>
+        <div class="auth-feature-pill" style="animation-delay:0.3s">
+          <span class="auth-feature-dot" style="background:var(--accent-purple)"></span>
+          <span>AI Explanations</span>
+        </div>
+        <div class="auth-feature-pill" style="animation-delay:0.45s">
+          <span class="auth-feature-dot" style="background:var(--accent-cyan)"></span>
+          <span>Sentiment Analysis</span>
+        </div>
+        <div class="auth-feature-pill" style="animation-delay:0.6s">
+          <span class="auth-feature-dot" style="background:var(--yellow)"></span>
+          <span>RSI &amp; MACD Charts</span>
+        </div>
+        <div class="auth-feature-pill" style="animation-delay:0.75s">
+          <span class="auth-feature-dot" style="background:#f97316"></span>
+          <span>Gemini-Powered Chat</span>
+        </div>
+      </div>
+
+      <!-- Headline -->
+      <div class="auth-left-footer">
+        <p class="auth-headline">Stocks &amp; Crypto — explained in plain English</p>
+        <p class="auth-subheadline">78% avg. directional accuracy · 6+ algorithms · &lt;2s response</p>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         RIGHT PANEL — Auth Form
+    ═══════════════════════════════════════════ -->
+    <div class="auth-right">
+
+      <div class="auth-card">
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="auth-flash auth-flash-{{ category }}">
+          <span class="auth-flash-icon">{% if category == 'error' %}⚠{% else %}✓{% endif %}</span>
+          {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Welcome text -->
+        <div class="auth-welcome">
+          <h1 class="auth-welcome-title">Welcome back</h1>
+          <p class="auth-welcome-sub">Sign in to your account or create one for free</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs" id="authTabs">
+          <button class="auth-tab active" id="tabSignin" onclick="switchTab('signin')">Sign In</button>
+          <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+          <div class="auth-tab-indicator" id="tabIndicator"></div>
+        </div>
+
+        <!-- Sign In Form -->
+        <form class="auth-form" id="formSignin" method="POST" action="/login">
+          <input type="hidden" name="form_type" value="signin" />
+          <div class="auth-input-group">
+            <label class="auth-label" for="signin_username">Username</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">👤</span>
+              <input class="auth-input" id="signin_username" type="text" name="username"
+                placeholder="Enter your username" autocomplete="username" required />
+            </div>
+          </div>
+          <div class="auth-input-group">
+            <label class="auth-label" for="signin_password">Password</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">🔑</span>
+              <input class="auth-input" id="signin_password" type="password" name="password"
+                placeholder="Enter your password" autocomplete="current-password" required />
+            </div>
+          </div>
+          <button type="submit" class="auth-btn">
+            <span>Sign In</span>
+            <span class="auth-btn-arrow">→</span>
+          </button>
+          <p class="auth-switch">
+            Don't have an account?
+            <a href="#" onclick="switchTab('signup'); return false;">Sign Up free</a>
+          </p>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form class="auth-form" id="formSignup" method="POST" action="/signup" style="display:none">
+          <input type="hidden" name="form_type" value="signup" />
+          <div class="auth-input-group">
+            <label class="auth-label" for="signup_username">Username</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">👤</span>
+              <input class="auth-input" id="signup_username" type="text" name="username" placeholder="Choose a username"
+                autocomplete="username" required minlength="3" />
+            </div>
+          </div>
+          <div class="auth-input-group">
+            <label class="auth-label" for="signup_password">Password</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">🔑</span>
+              <input class="auth-input" id="signup_password" type="password" name="password"
+                placeholder="Create a password (min 6)" autocomplete="new-password" required minlength="6" />
+            </div>
+          </div>
+          <div class="auth-input-group">
+            <label class="auth-label" for="signup_confirm">Confirm Password</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">🔒</span>
+              <input class="auth-input" id="signup_confirm" type="password" name="confirm"
+                placeholder="Confirm your password" autocomplete="new-password" required minlength="6" />
+            </div>
+          </div>
+          <button type="submit" class="auth-btn">
+            <span>Create Account</span>
+            <span class="auth-btn-arrow">→</span>
+          </button>
+          <p class="auth-switch">
+            Already have an account?
+            <a href="#" onclick="switchTab('signin'); return false;">Sign In</a>
+          </p>
+        </form>
+
+      </div><!-- /.auth-card -->
+
+      <p class="auth-footer-note">TrendSpeak AI — Powered by Gemini</p>
+
+    </div><!-- /.auth-right -->
+
+  </div><!-- /.auth-split -->
+
+  <script>
+    // Auto-show correct tab based on flash redirect
+    const activeTab = '{{ active_tab | default("signin") }}';
+    if (activeTab === 'signup') switchTab('signup');
+
+    function switchTab(tab) {
+      const signinForm = document.getElementById('formSignin');
+      const signupForm = document.getElementById('formSignup');
+      const tabSignin = document.getElementById('tabSignin');
+      const tabSignup = document.getElementById('tabSignup');
+      const indicator = document.getElementById('tabIndicator');
+
+      if (tab === 'signin') {
+        signinForm.style.display = 'flex';
+        signupForm.style.display = 'none';
+        tabSignin.classList.add('active');
+        tabSignup.classList.remove('active');
+        indicator.style.transform = 'translateX(0)';
+      } else {
+        signinForm.style.display = 'none';
+        signupForm.style.display = 'flex';
+        tabSignin.classList.remove('active');
+        tabSignup.classList.add('active');
+        indicator.style.transform = 'translateX(100%)';
+      }
+    }
+  </script>
+
+</body>
+
+</html>
