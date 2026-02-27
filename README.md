@@ -46,3 +46,8 @@ While this trading bot is designed to be robust and reliable, there are still ri
 This cryptocurrency trading bot is a state-of-the-art solution for anyone who wants to trade cryptocurrencies more effectively. Its use of ensemble methods and advanced algorithms makes it more accurate and reliable than any single algorithm on its own. With careful testing and monitoring, it can be a powerful tool for generating profits in the cryptocurrency market.
 
 If you have any questions or feedback about this project, please feel free to contact us. We are always looking for ways to improve and enhance our trading bot to better serve our users.
+
+## Contributors
+- Archit Kumar 
+- Thanush T S
+- Parasmani Kushwaha
