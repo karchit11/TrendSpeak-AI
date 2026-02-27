@@ -553,7 +553,9 @@ class ChatWidget {
     open() {
         this.isOpen = true;
         this.panel.classList.add('open');
-        this.fabIcon.textContent = '✕';
+        this.fab.classList.add('fab-opened');
+        const lbl = this.fab.querySelector('.chat-fab-label');
+        if (lbl) lbl.textContent = 'Close';
         this.input.focus();
         if (!this.welcomed) this._loadWelcome();
     }
@@ -561,7 +563,9 @@ class ChatWidget {
     close() {
         this.isOpen = false;
         this.panel.classList.remove('open');
-        this.fabIcon.textContent = '💬';
+        this.fab.classList.remove('fab-opened');
+        const lbl = this.fab.querySelector('.chat-fab-label');
+        if (lbl) lbl.textContent = 'AI Chat';
     }
 
     async _loadWelcome() {

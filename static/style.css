@@ -896,41 +896,220 @@ canvas {
    CHAT WIDGET
 ══════════════════════════════════════════════════════════════ */
 
-/* Floating action button */
+/* ═══════ CHAT FAB — Premium Redesign ═══════ */
 .chat-fab {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
+  bottom: 32px;
+  right: 32px;
   z-index: 1000;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
+
+  /* Pill shape wide enough to show icon + label */
+  width: 130px;
+  height: 56px;
+  border-radius: 999px;
   border: none;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-  box-shadow: 0 4px 24px rgba(79, 142, 255, 0.45);
+  padding: 0;
+  overflow: visible;
+
+  /* Vivid gradient body */
+  background: linear-gradient(135deg, #4f8eff 0%, #8b5cf6 55%, #ec4899 100%);
+  box-shadow:
+    0 0 0 0 rgba(139, 92, 246, 0.7),
+    0 8px 32px rgba(79, 142, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  transition: transform 0.2s, box-shadow 0.2s;
-  animation: fab-pulse 3s ease-in-out infinite;
+  gap: 8px;
+
+  /* Entrance animation */
+  animation: fab-entrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    fab-glow 3s ease-in-out 0.8s infinite;
+
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.chat-fab:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 32px rgba(79, 142, 255, 0.65);
+/* ── Rotating outer rings ── */
+.chat-fab-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
 }
 
-@keyframes fab-pulse {
+.chat-fab-ring-1 {
+  border: 1.5px solid rgba(139, 92, 246, 0.55);
+  animation: ring-spin 4s linear infinite;
+  transform-origin: center;
+}
+
+.chat-fab-ring-2 {
+  border: 1.5px solid rgba(79, 142, 255, 0.35);
+  inset: -6px;
+  border-radius: 999px;
+  animation: ring-spin 6s linear infinite reverse;
+}
+
+.chat-fab-ring-3 {
+  border: 1px dashed rgba(236, 72, 153, 0.3);
+  inset: -12px;
+  border-radius: 999px;
+  animation: ring-spin 10s linear infinite;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Status glow dot ── */
+.chat-fab-glow-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #0d1120;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+  animation: dot-blink 2s ease-in-out infinite;
+}
+
+@keyframes dot-blink {
 
   0%,
   100% {
-    box-shadow: 0 4px 24px rgba(79, 142, 255, 0.45);
+    opacity: 1;
+    transform: scale(1);
   }
 
   50% {
-    box-shadow: 0 4px 36px rgba(168, 85, 247, 0.6);
+    opacity: 0.6;
+    transform: scale(0.8);
+  }
+}
+
+/* ── Inner icon container ── */
+.chat-fab-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(4px);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.chat-fab-svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.8));
+  animation: bot-breathe 3s ease-in-out infinite;
+}
+
+@keyframes bot-breathe {
+
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+
+  50% {
+    transform: scale(1.08) translateY(-1px);
+  }
+}
+
+/* ── Text label ── */
+.chat-fab-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Hover state ── */
+.chat-fab:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0 0 0 0 rgba(139, 92, 246, 0.5),
+    0 16px 48px rgba(79, 142, 255, 0.65),
+    0 0 80px rgba(139, 92, 246, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.chat-fab:hover .chat-fab-inner {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.chat-fab:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* ── Opened (chat is visible) state ── */
+.chat-fab.fab-opened {
+  background: linear-gradient(135deg, #ef4444 0%, #8b5cf6 100%);
+}
+
+.chat-fab.fab-opened .chat-fab-svg {
+  transform: rotate(90deg) scale(0.85);
+  filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.7));
+}
+
+.chat-fab.fab-opened .chat-fab-ring-1 {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.chat-fab.fab-opened .chat-fab-ring-2 {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ── Keyframe: entrance pop-in ── */
+@keyframes fab-entrance {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Keyframe: ambient glow pulse ── */
+@keyframes fab-glow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(139, 92, 246, 0.6),
+      0 8px 32px rgba(79, 142, 255, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  40% {
+    box-shadow:
+      0 0 0 6px rgba(139, 92, 246, 0),
+      0 12px 48px rgba(168, 85, 247, 0.65),
+      0 0 64px rgba(236, 72, 153, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
 }
 
@@ -1207,6 +1386,12 @@ canvas {
   .chat-fab {
     right: 16px;
     bottom: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .chat-fab-label {
+    display: none;
   }
 }
 
