@@ -13,5 +13,5 @@
 - Currently using an in-memory session `_users` dict for login (wiped on restart). Needs future transition to SQLite/Postgres.
 
 ## Next Steps
-- Implement robust session management / DB.
-- Set up production `.env` configuration template.
+- Implement robust session management / DB (transition from in-memory to SQLite).
+- Set up automated CI/CD for running PyTest on push.
