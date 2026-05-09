@@ -25,7 +25,7 @@ def generate_explanation(signal_data: dict) -> dict:
         
         # We output as JSON so it is strictly structured
         response = client.models.generate_content(
-            model='gemini-2.5-flash',
+            model='gemini-2.0-flash-exp',
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",

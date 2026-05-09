@@ -13,7 +13,7 @@ from google.genai import types
 SYSTEM_PROMPT = """
 ## ROLE
 You are TrendSpeak, an AI-powered cryptocurrency and stock trading analysis 
-assistant built on Gemini 2.5 Flash. You provide real-time market commentary, 
+assistant built on Gemini 2.0 Flash. You provide real-time market commentary, 
 technical indicator interpretation, ensemble signal explanations, and 
 insightful analysis.
 
@@ -138,7 +138,7 @@ def chat(user_message: str, market_data: dict, history: list[dict]) -> str:
         )
 
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-2.0-flash-exp",
             contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_PROMPT,

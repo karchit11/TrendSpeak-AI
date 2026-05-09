@@ -5,4 +5,8 @@ numpy
 scikit-learn
 google-genai
 python-dotenv
-pandas-ta
+feedparser
+vaderSentiment
+gunicorn
+waitress
+pytest
